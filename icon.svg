@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="خفايا">
+  <rect width="512" height="512" fill="#0d0d10"/>
+  <circle cx="256" cy="212" r="76" fill="none" stroke="#c08a4a" stroke-width="26"/>
+  <path d="M228 274 L284 274 L310 394 L202 394 Z" fill="#c08a4a"/>
+</svg>
