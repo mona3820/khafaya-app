@@ -1,5 +1,5 @@
 /* خفايا app shell cache. YouTube playback and its player stay on the network. */
-var CACHE = 'khafaya-v2';
+var CACHE = 'khafaya-v3';
 var SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./data.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener('install', function (event) {
@@ -11,6 +11,22 @@ self.addEventListener('activate', function (event) {
         return Promise.all(keys.filter(function (key) { return key !== CACHE; }).map(function (key) { return caches.delete(key); }));
     }).then(function () { return self.clients.claim(); }));
 });
+
+/* Pages and data are network-first so a new episode shows up as soon as it is published;
+   the cache is only the offline fallback. Thumbnails never change, so they stay cache-first. */
+function networkFirst(request) {
+    return fetch(request).then(function (response) {
+        if (response && response.ok) {
+            var copy = response.clone();
+            caches.open(CACHE).then(function (cache) { cache.put(request, copy); });
+        }
+        return response;
+    }).catch(function () {
+        return caches.match(request, { ignoreSearch: true }).then(function (hit) {
+            return hit || caches.match('./index.html');
+        });
+    });
+}
 
 function cacheFirst(request) {
     return caches.match(request, { ignoreSearch: true }).then(function (hit) {
@@ -34,5 +50,5 @@ self.addEventListener('fetch', function (event) {
         return;
     }
     if (url.origin !== self.location.origin) { return; }
-    event.respondWith(cacheFirst(request).catch(function () { return caches.match('./index.html'); }));
+    event.respondWith(networkFirst(request));
 });
