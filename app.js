@@ -78,7 +78,7 @@
             '<span class="count">' + ar(SHORTS.length) + ' شورت</span>' +
             '<a class="more" href="#/shorts">كل الشورتس</a></div>' +
             '<div class="strip">' + strip + '</div></section>' +
-            '<footer class="note">الحلقات والشورتس متقرأة من قناة خفايا على يوتيوب يوم ١٤ ديسمبر ٢٠٢٦. التشغيل من مشغل يوتيوب الرسمي، ومساحات الإعلانات لسه فاضية.</footer>';
+            '<footer class="note">الحلقات والشورتس متقرأة من قناة خفايا على يوتيوب يوم ١٥ ديسمبر ٢٠٢٦. التشغيل من مشغل يوتيوب الرسمي، ومساحات الإعلانات لسه فاضية.</footer>';
     }
 
     function shortsPage() {
